@@ -11,6 +11,9 @@ UOverlayWidgetController* AAuraHUD::GetOverlayWidgetController(const FWidgetCont
 	{
 		OverlayWidgetController = NewObject<UOverlayWidgetController>(this,OverlayWidgetControllerClass);
 		OverlayWidgetController->SetWidgetControllerParams(WCParams);
+		OverlayWidgetController->BindCallbacksToDependencies();
+		//这里只是绑定委托，还没有真正把变化广播出去。此时由于Widget和WidgetController之间尚未绑定，
+		//不适合调用BroadcastInitialValues
 	}
 	return OverlayWidgetController;
 }
